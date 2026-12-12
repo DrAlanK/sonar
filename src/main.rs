@@ -1,3 +1,6 @@
+use dpi_tester::probe::ping_test_msg;
+
 fn main() {
-    println!("Hello, world!");
+    let msg = ping_test_msg();
+    println!("Ping test message: {}", msg);
 }
