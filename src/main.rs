@@ -1,6 +1,6 @@
-use dpi_tester::probe::ping_test_msg;
+use dpi_tester::probe;
 
 fn main() {
-    let msg = ping_test_msg();
-    println!("Ping test message: {}", msg);
+    let result = probe::connect("google.com", 443);
+    println!("google.com:443 → {}", result);
 }
