@@ -79,7 +79,7 @@ pub fn probe(host: &str, port: u16) -> Result<ProbeResult, DpiError>{
         }),
     };
 
-    let host_is_domain = host != "localhost" && host.parse::<IpAddr>().is_err();
+    let host_is_domain = !host.eq_ignore_ascii_case("localhost") && host.parse::<IpAddr>().is_err();
     for addr in &addreses {
         if is_poisoned_ip(addr.ip(), host_is_domain) {
             return Ok(ProbeResult {

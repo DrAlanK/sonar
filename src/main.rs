@@ -16,7 +16,7 @@ fn main() {
     for domain in domains {
         let (host, port) = domain;
         match probe::probe(host, port) {
-            Ok(result) => println!("{} -> {:?}", result.target, result.verdict),
+            Ok(result) => println!("{}", result),
             Err(e) => println!("Input error ({}:{}): {:?}", host, port, e),
         }
     }
